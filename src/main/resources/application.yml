@@ -4,10 +4,10 @@ server:
   port: 8080
 spring:
   datasource:
-    url: ${DBMS_CONNECTION:jdbc:mysql://localhost:3306/swd392_custom_florist}
+    url: ${DBMS_CONNECTION:jdbc:mysql://flouristmysql.mysql.database.azure.com/swd392_custom_florist}
     driver-class-name: com.mysql.cj.jdbc.Driver
-    username: ${DBMS_USERNAME:root}
-    password: ${DBMS_PASSWORD:123456}
+    username: ${DBMS_USERNAME:saadmin}
+    password: ${DBMS_PASSWORD:Flouristmysql@@}
   jpa:
     open-in-view: false
     show-sql: true
