@@ -33,3 +33,10 @@ build/
 .vscode/
 
 
+### Secrets ###
+.env
+*firebase-key*.json
+
+### Local ticket and release notes ###
+.docs/
+.changes/

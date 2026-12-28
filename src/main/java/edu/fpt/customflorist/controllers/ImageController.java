@@ -11,7 +11,7 @@ import com.google.common.collect.Lists;
 import com.google.firebase.FirebaseApp;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.core.io.ClassPathResource;
+import org.springframework.core.io.Resource;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,11 +39,12 @@ public class ImageController {
     private String bucketName;
     @Value("${image.base.url}")
     private String imageBaseUrl;
+    @Value("${firebase.credentials}")
+    private Resource firebaseCredentials;
 
     @PostMapping("/upload")
     public ResponseEntity<String> uploadImage(@RequestParam("file") MultipartFile file, @RequestParam("folder") String folder) throws IOException, InterruptedException {
-        ClassPathResource resource = new ClassPathResource("swd392-customflorist-firebase-key.json");
-        InputStream serviceAccount = resource.getInputStream();
+        InputStream serviceAccount = firebaseCredentials.getInputStream();
 
         GoogleCredentials credentials = GoogleCredentials.fromStream(serviceAccount)
                 .createScoped(Lists.newArrayList("https://www.googleapis.com/auth/cloud-platform"));
